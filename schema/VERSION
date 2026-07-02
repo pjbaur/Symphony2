@@ -1,0 +1,12 @@
+# Codex app-server version that generated the JSON schemas in this directory.
+#
+# Retro #7: MySymphony vendored 40+ schema files with no record of the generating
+# binary, while codex.command ran whatever was on PATH — silent drift risk.
+#
+# Slice 5 wires the runtime assertion that the app-server's reported version
+# matches this pinned value at session start. Regenerate with:
+#
+#     codex app-server generate-json-schema --out schema/v2/
+#
+# Exact `codex --version` output that generated the current schema/v2/:
+codex-cli 0.142.5
