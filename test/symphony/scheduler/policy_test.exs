@@ -42,17 +42,23 @@ defmodule Symphony.Scheduler.PolicyTest do
   describe "completion_decision/3 (the predicate that terminates the loop)" do
     test "handoff state releases the claim" do
       ctx = Policy.new_run_context()
-      assert {:release, :handoff} = Policy.completion_decision(issue(state: "Human Review"), ctx, config())
+
+      assert {:release, :handoff} =
+               Policy.completion_decision(issue(state: "Human Review"), ctx, config())
     end
 
     test "a no-longer-active state releases the claim" do
       ctx = Policy.new_run_context()
-      assert {:release, :not_active} = Policy.completion_decision(issue(state: "Backlog"), ctx, config())
+
+      assert {:release, :not_active} =
+               Policy.completion_decision(issue(state: "Backlog"), ctx, config())
     end
 
     test "reaching max continuations releases the claim" do
       ctx = %{Policy.new_run_context() | continuation_count: 2}
-      assert {:release, :max_continuation_reached} = Policy.completion_decision(issue(), ctx, config())
+
+      assert {:release, :max_continuation_reached} =
+               Policy.completion_decision(issue(), ctx, config())
     end
 
     test "an active issue under the cap continues" do
@@ -63,12 +69,22 @@ defmodule Symphony.Scheduler.PolicyTest do
 
   describe "dead_letter?/2 (no infinite retry by omission)" do
     test "dead-letters once failures exceed the cap" do
-      refute Policy.dead_letter?(%{Policy.new_run_context() | failure_count: 1}, config(max_failure_retries: 1))
-      assert Policy.dead_letter?(%{Policy.new_run_context() | failure_count: 2}, config(max_failure_retries: 1))
+      refute Policy.dead_letter?(
+               %{Policy.new_run_context() | failure_count: 1},
+               config(max_failure_retries: 1)
+             )
+
+      assert Policy.dead_letter?(
+               %{Policy.new_run_context() | failure_count: 2},
+               config(max_failure_retries: 1)
+             )
     end
 
     test "a negative cap means unlimited (never dead-letters)" do
-      refute Policy.dead_letter?(%{Policy.new_run_context() | failure_count: 99}, config(max_failure_retries: -1))
+      refute Policy.dead_letter?(
+               %{Policy.new_run_context() | failure_count: 99},
+               config(max_failure_retries: -1)
+             )
     end
   end
 end

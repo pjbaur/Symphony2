@@ -13,7 +13,8 @@ defmodule Symphony.Runtime do
   alias Symphony.Config
 
   @spec start_link(Config.t()) :: Supervisor.on_start()
-  def start_link(%Config{} = config), do: Supervisor.start_link(__MODULE__, config, name: __MODULE__)
+  def start_link(%Config{} = config),
+    do: Supervisor.start_link(__MODULE__, config, name: __MODULE__)
 
   @impl true
   def init(%Config{} = config) do

@@ -145,8 +145,11 @@ defmodule Symphony.Scheduler do
 
   defp complete(id, result, state) do
     case Map.fetch(state.running, id) do
-      :error -> state
-      {:ok, entry} -> apply_result(entry, result, %{state | running: Map.delete(state.running, id)})
+      :error ->
+        state
+
+      {:ok, entry} ->
+        apply_result(entry, result, %{state | running: Map.delete(state.running, id)})
     end
   end
 
