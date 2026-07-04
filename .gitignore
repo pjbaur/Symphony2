@@ -1,0 +1,26 @@
+# Build artifacts
+/_build/
+/cover/
+/doc/
+/.fetch
+
+# Dependencies
+/deps/
+
+# Escript build output
+/symphony2
+
+# Elixir Language Server
+/.elixir_ls/
+/.elixir-tools/
+
+# Crash dumps
+erl_crash.dump
+
+# Environment / secrets
+.env
+*.secret
+
+# OS / editor cruft
+.DS_Store
+*~
